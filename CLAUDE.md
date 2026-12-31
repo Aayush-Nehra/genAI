@@ -12,8 +12,9 @@ There is no build step, test suite or linter. Use the project's `.venv` (Python 
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
-pip install chromadb "tokenizers<1.0" requests pandas
+pip install chromadb "tokenizers<1.0" rank_bm25 requests pandas
 python 01_vector_databases/01_vector_database.py   # index the movies, run sample queries, then prompt
+python 01_vector_databases/02_sparse_dense_hybrid_search.py   # compare BM25, dense and hybrid (RRF) results
 ```
 
 `tokenizers` must stay below 1.0: chromadb 1.5.9 calls `Tokenizer.enable_truncation`, which 1.0 removed, and indexing fails with an `AttributeError`.

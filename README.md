@@ -14,7 +14,7 @@ You need Python 3.11. From the repository root, in PowerShell:
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install chromadb "tokenizers<1.0"
+pip install chromadb "tokenizers<1.0" rank_bm25
 ```
 
 On macOS or Linux, use `python3.11 -m venv .venv` and `source .venv/bin/activate`.
@@ -28,6 +28,12 @@ python 01_vector_databases/01_vector_database.py
 ```
 
 The script loads [movies_50.csv](01_vector_databases/assets/movies_50.csv) into Chroma, runs a few sample searches, then waits for your own queries. Press Enter on an empty line to quit. The first run downloads the embedding model (about 80 MB). It runs locally, so you don't need an API key.
+
+To compare keyword (BM25), meaning-based (dense) and hybrid search side by side:
+
+```powershell
+python 01_vector_databases/02_sparse_dense_hybrid_search.py
+```
 
 ### How it works
 
