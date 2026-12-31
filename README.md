@@ -51,13 +51,3 @@ python 01_vector_databases/02_sparse_dense_hybrid_search.py
   ```
 
 The database is saved in `01_vector_databases/chroma_db/`. Delete that folder to rebuild it from scratch.
-
-### Fetching different movies (optional)
-
-[utils.py](01_vector_databases/utils.py) replaces `movies_50.csv` with top-rated movies from [TMDB](https://www.themoviedb.org). It needs a free API key. Delete `chroma_db/` first if it exists, so old and new movies don't mix.
-
-```powershell
-pip install requests pandas
-$env:TMDB_API_KEY = "your_key_here"
-python 01_vector_databases/utils.py
-```

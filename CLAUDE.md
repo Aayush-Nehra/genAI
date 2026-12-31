@@ -12,7 +12,7 @@ There is no build step, test suite or linter. Use the project's `.venv` (Python 
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
-pip install chromadb "tokenizers<1.0" rank_bm25 requests pandas
+pip install chromadb "tokenizers<1.0" rank_bm25
 python 01_vector_databases/01_vector_database.py   # index the movies, run sample queries, then prompt
 python 01_vector_databases/02_sparse_dense_hybrid_search.py   # compare BM25, dense and hybrid (RRF) results
 ```
@@ -23,9 +23,7 @@ The script ends in an interactive prompt. To run it unattended, pipe input to it
 
 ## 01_vector_databases
 
-`utils.py` (optional, TMDB API) → `assets/movies_50.csv` → `01_vector_database.py` → `chroma_db/`
+Data flow: `assets/movies_50.csv` → `01_vector_database.py` → `chroma_db/`
 
 - Embeddings are implicit. `upsert(documents=...)` and `query(query_texts=...)` both use Chroma's default local model (all-MiniLM-L6-v2, downloaded on first run), so no API key is needed. Changing the model means using it for both indexing and queries, and rebuilding `chroma_db/`.
 - `chroma_db/` is generated and gitignored. Indexing uses `upsert` and never deletes, so remove the folder after removing movies from the CSV, changing their IDs or changing the collection configuration.
-- The committed CSV uses IDs 1–50. `utils.py` overwrites it using TMDB IDs, so delete `chroma_db/` after running it, or the old movies stay alongside the new ones.
-- `utils.py` reads `TMDB_API_KEY` from the environment (it does not load `.env`).
