@@ -1,5 +1,5 @@
 """
-Fetch 50 top-rated movies from the TMDB API and save them to movies_50.csv.
+Fetch 50 top-rated movies from the TMDB API and save them to assets/movies_50.csv.
 
 Setup:
   1. Create a free account at https://www.themoviedb.org and request an API key
@@ -8,10 +8,11 @@ Setup:
   3. Set the key as an environment variable:
        PowerShell:  $env:TMDB_API_KEY = "your_key_here"
        Mac/Linux:   export TMDB_API_KEY="your_key_here"
-  4. python fetch_movies.py
+  4. python utils.py
 """
 import os
 import sys
+from pathlib import Path
 
 import pandas as pd
 import requests
@@ -19,7 +20,7 @@ import requests
 BASE_URL = "https://api.themoviedb.org/3"
 API_KEY = os.environ.get("TMDB_API_KEY")
 NUM_RECORDS = 50
-OUTPUT_FILE = "movies_50.csv"
+OUTPUT_FILE = Path(__file__).resolve().parent / "assets" / "movies_50.csv"
 
 
 def get(path, **params):

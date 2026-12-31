@@ -13,7 +13,7 @@ There is no build step, test suite or linter. Use the project's `.venv` (Python 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 pip install chromadb "tokenizers<1.0" requests pandas
-python 01_vector_databases/vector_database.py   # index the movies, run sample queries, then prompt
+python 01_vector_databases/01_vector_database.py   # index the movies, run sample queries, then prompt
 ```
 
 `tokenizers` must stay below 1.0: chromadb 1.5.9 calls `Tokenizer.enable_truncation`, which 1.0 removed, and indexing fails with an `AttributeError`.
@@ -22,9 +22,9 @@ The script ends in an interactive prompt. To run it unattended, pipe input to it
 
 ## 01_vector_databases
 
-`fetch_movies.py` (optional, TMDB API) → `movies_50.csv` → `vector_database.py` → `chroma_db/`
+`utils.py` (optional, TMDB API) → `assets/movies_50.csv` → `01_vector_database.py` → `chroma_db/`
 
 - Embeddings are implicit. `upsert(documents=...)` and `query(query_texts=...)` both use Chroma's default local model (all-MiniLM-L6-v2, downloaded on first run), so no API key is needed. Changing the model means using it for both indexing and queries, and rebuilding `chroma_db/`.
 - `chroma_db/` is generated and gitignored. Indexing uses `upsert` and never deletes, so remove the folder after removing movies from the CSV, changing their IDs or changing the collection configuration.
-- The committed CSV uses IDs 1–50. `fetch_movies.py` overwrites it using TMDB IDs, so delete `chroma_db/` after running it, or the old movies stay alongside the new ones.
-- `fetch_movies.py` reads `TMDB_API_KEY` from the environment (it does not load `.env`) and writes `movies_50.csv` to the current directory, so run it from inside `01_vector_databases/`.
+- The committed CSV uses IDs 1–50. `utils.py` overwrites it using TMDB IDs, so delete `chroma_db/` after running it, or the old movies stay alongside the new ones.
+- `utils.py` reads `TMDB_API_KEY` from the environment (it does not load `.env`).

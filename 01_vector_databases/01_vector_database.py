@@ -3,7 +3,7 @@ Store 50 movies in Chroma DB and search them by meaning.
 
 Setup:
   1. pip install chromadb
-  2. python vector_database.py
+  2. python 01_vector_database.py
 
 The first run downloads Chroma's default embedding model (all-MiniLM-L6-v2),
 which runs locally, so no API key is needed.
@@ -14,7 +14,7 @@ from pathlib import Path
 import chromadb
 
 BASE_DIR = Path(__file__).resolve().parent
-CSV_FILE = BASE_DIR / "movies_50.csv"
+CSV_FILE = BASE_DIR / "assets" / "movies_50.csv"
 DB_DIR = BASE_DIR / "chroma_db"
 COLLECTION_NAME = "movies"
 
