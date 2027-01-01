@@ -1,3 +1,6 @@
 chromadb
 tokenizers<1.0  # chromadb 1.5.9 needs Tokenizer.enable_truncation, removed in 1.0
 rank_bm25
+pypdf
+anthropic
+python-dotenv
