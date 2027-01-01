@@ -14,7 +14,7 @@ You need Python 3.11. From the repository root, in PowerShell:
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install chromadb "tokenizers<1.0" rank_bm25
+pip install -r requirements.txt
 ```
 
 On macOS or Linux, use `python3.11 -m venv .venv` and `source .venv/bin/activate`.
