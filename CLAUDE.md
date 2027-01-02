@@ -16,6 +16,8 @@ pip install -r requirements.txt
 python 01_vector_databases/01_vector_database.py   # index the movies, run sample queries, then prompt
 python 01_vector_databases/02_sparse_dense_hybrid_search.py   # compare BM25, dense and hybrid (RRF) results
 python 02_rag_pipeline/01_basic_rag_pipeline.py   # index the PDF, then answer questions with Claude
+python 02_rag_pipeline/02_evaluate_rag.py   # score retrieval and answers (--retrieval-only skips API calls)
+python 02_rag_pipeline/03_sentence_window_retrieval.py   # same Q&A, but retrieves by sentence and sends a window
 ```
 
 `tokenizers` must stay below 1.0: chromadb 1.5.9 calls `Tokenizer.enable_truncation`, which 1.0 removed, and indexing fails with an `AttributeError`.
@@ -36,3 +38,5 @@ Data flow: `assets/*.pdf` → `01_basic_rag_pipeline.py` (chunks) → `chroma_db
 - Reuses Chroma's local default embeddings like 01, so only the answer step needs `ANTHROPIC_API_KEY` (read from the repo root `.env` by `python-dotenv`).
 - Chunk ids are `<pdf name>-p<page>-c<n>` and indexing uses `upsert` without deleting, so remove `chroma_db/` after changing the PDF, `CHUNK_SIZE` or `CHUNK_OVERLAP`.
 - Claude's reply can start with a thinking block, so read the text blocks, not `content[0]`.
+- `02_evaluate_rag.py` imports the pipeline by file path (the name starts with a digit) and reuses its functions. Gold pages in `assets/eval_questions.json` are specific to the bundled PDF; rewrite them if you change it.
+- `03_sentence_window_retrieval.py` loads the basic pipeline by path and reuses `load_pdf` and `answer`. It stores sentences in a separate collection (`pdf_sentences`) in the same `chroma_db/`. A pipeline file scored by `02_evaluate_rag.py --pipeline` must expose `chunk_pages`, `build_collection`, `retrieve`, `answer`, `SETTINGS`, `PDF_FILE`, `MODEL` and `TOP_K`.

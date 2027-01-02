@@ -28,6 +28,7 @@ CHUNK_SIZE = 800  # characters per chunk
 CHUNK_OVERLAP = 150  # characters shared between neighbouring chunks
 TOP_K = 4  # how many chunks to give the LLM
 MODEL = "claude-sonnet-5-6"
+SETTINGS = f"chunk={CHUNK_SIZE}/{CHUNK_OVERLAP}"  # shown by 02_evaluate_rag.py
 
 # Read ANTHROPIC_API_KEY from the repo root .env
 load_dotenv(BASE_DIR.parent / ".env")

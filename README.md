@@ -6,7 +6,7 @@ Small hands-on projects for learning Generative AI: experimenting with LLMs, too
 | Folder | What it covers |
 |---|---|
 | [01_vector_databases](01_vector_databases/) | Semantic search over 50 movies with Chroma DB |
-| [02_rag_pipeline](02_rag_pipeline/) | Ask questions about a PDF: chunk, embed, retrieve, answer with Claude |
+| [02_rag_pipeline](02_rag_pipeline/) | Ask questions about a PDF: chunk, embed, retrieve, answer with Claude, then evaluate and improve |
 
 ## Setup
 
@@ -71,3 +71,37 @@ python 02_rag_pipeline/01_basic_rag_pipeline.py other.pdf    # or pass your own
 5. **Generate**: Claude gets those chunks plus the question, and is told to answer only from them, cite page numbers, and say "I don't know" otherwise.
 
 The script prints the retrieved chunks before each answer, so you can see what the model was given. Delete `chroma_db/` after changing the PDF or the chunk settings.
+
+### Evaluating it
+
+```powershell
+python 02_rag_pipeline/02_evaluate_rag.py                    # retrieval + generation scores (calls the API)
+python 02_rag_pipeline/02_evaluate_rag.py --retrieval-only   # retrieval only: free and fast
+```
+
+It runs the questions in [eval_questions.json](02_rag_pipeline/assets/eval_questions.json). Each has the pages that hold the answer and a reference answer. Four questions have no answer in the PDF, to check that the system says "I don't know".
+
+- **Retrieval** (no LLM): hit rate@k is the share of questions where a gold page is in the top k chunks. MRR rewards ranking it higher.
+- **Generation** (Claude as judge): is the answer correct, is it faithful to the retrieved chunks, and does it refuse unanswerable questions.
+
+Change one setting at a time (`CHUNK_SIZE`, `TOP_K`), delete `chroma_db/`, and compare the numbers.
+
+To score any pipeline file: `python 02_rag_pipeline/02_evaluate_rag.py --pipeline 03_sentence_window_retrieval.py`.
+
+### Sentence window retrieval
+
+```powershell
+python 02_rag_pipeline/03_sentence_window_retrieval.py
+```
+
+Basic RAG uses one chunk size both to match the question and to give Claude context. Here each sentence is embedded on its own, for sharp matching, and Claude receives each matched sentence with the 2 sentences on either side. Overlapping windows are dropped so the same text isn't sent twice.
+
+Results on the 16 eval questions (top 4):
+
+| | Basic (800-char chunks) | Sentence window |
+|---|---|---|
+| Retrieval hit rate@4 | 92% | 100% |
+| Retrieval MRR | 0.55 | 0.81 |
+| Answer correct | 92% | 100% |
+
+With only 12 answerable questions, treat this as a clear direction, not a precise measurement.
